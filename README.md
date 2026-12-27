@@ -27,7 +27,9 @@ Fill in both values in .env.local, then run npm run dev. Open the local address 
 
 ## 4. Publish the app
 
-Connect this private repository to Vercel.
+Run publish.sql in the Supabase SQL Editor after setup.sql to enable public browsing. This makes all nonblank active questions, answers, topics and subject names readable and downloadable by anyone, including future edits and restored backups. Check for private details before importing. Archived cards, schedules, reviews and account IDs stay in recall_state. Never grant anonymous users access to that table. To unpublish, run `drop view public.recall_catalog;` in SQL Editor. Already downloaded copies cannot be recalled.
+
+Connect this repository to Vercel.
 
 In [Vercel](https://vercel.com/new) import the repository as a separate Vite project. Use npm run build and dist. Add the two variables from .env.local to Production before deploying. Leave previews disconnected or use a separate test project. Set main as the production branch. Sign in at the generated URL and confirm the existing deck appears. If the site asks for another import, check the URL and account first.
 

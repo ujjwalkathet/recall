@@ -1,3 +1,4 @@
+import {Catalog} from "./Catalog"
 import React, {useEffect, useState} from 'react'
 import {createClient} from '@supabase/supabase-js'
 
@@ -27,8 +28,11 @@ export function Gate({app:App}:any){
     Add your Supabase URL and publishable key as described in README.md, then restart or redeploy.</section></main>
   if(user===undefined) return <main>Loading Recall…</main>
   if(user) return <App key={user} user={user}/>
-  return <main style={{maxWidth:450,marginTop:'9vh'}}><section>
-    <strong>↻ recall.</strong><h1>Sign in to study</h1>
+  return <>
+    <Catalog client={db}/>
+    <dialog id="login" aria-label="Owner sign in">
+    <button type="button" style={{float:"right"}} onClick={e=>e.currentTarget.closest("dialog")?.close()}>Close</button>
+    <h2>Owner sign in</h2>
     <form onSubmit={async e=>{
       e.preventDefault()
       const f=new FormData(e.currentTarget)
@@ -44,5 +48,5 @@ export function Gate({app:App}:any){
       {message && <p role="alert">{message}</p>}
       <button className="primary" disabled={pending}>{pending?'Signing in…':'Sign in'}</button>
     </form>
-  </section></main>
+  </dialog></>
 }
