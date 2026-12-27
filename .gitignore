@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.vercel/
+.env*
+!.env.example
+*.db*
+*.sqlite*
+*.json
+!package.json
+!package-lock.json
+!vercel.json
+*.zip
+.DS_Store
+data/
